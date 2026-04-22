@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Olivia · Scene 4 · Going Shopping PRO</title>
+<style>
+:root{
+  --bg:#0f1115;--panel:#171b22;--paper:#f3ecdc;--ink:#e9e1d0;--muted:#b7ab90;
+  --gold:#b69352;--gold2:#d6be88;--line:#2b313c;--ok:#2e8b57;--bad:#b44a4a;
+  --shadow:0 14px 34px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:
+radial-gradient(circle at top, rgba(182,147,82,.09), transparent 26%),
+linear-gradient(180deg,#10131a 0%,#0e1014 100%);
+color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+.wrap{width:min(1120px,94%);margin:28px auto 60px}
+.hero,.section{background:linear-gradient(180deg,rgba(23,27,34,.96),rgba(20,24,31,.98));border:1px solid rgba(214,190,136,.12);border-radius:22px;box-shadow:var(--shadow)}
+.hero{padding:28px 24px 22px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(214,190,136,.06), transparent 34%, transparent 68%, rgba(214,190,136,.04));pointer-events:none}
+.eyebrow{display:inline-block;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-size:.78rem;margin-bottom:10px}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;color:var(--paper)}
+.sub{margin:0;color:var(--muted);font-size:1.03rem;max-width:940px}
+.note{margin-top:18px;padding:14px 16px;border-left:4px solid var(--gold);background:rgba(214,190,136,.06);color:#f2e8d2;border-radius:12px}
+.stats{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px}
+.stat{background:linear-gradient(180deg, rgba(243,236,220,.06), rgba(243,236,220,.03));border:1px solid rgba(214,190,136,.14);border-radius:16px;padding:14px}
+.k{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.v{font-size:1.5rem;margin-top:6px;color:var(--paper)}
+.grid{display:grid;gap:18px;margin-top:22px}.section{padding:22px 18px 18px}
+h2{margin:0 0 14px;font-size:1.35rem;color:var(--paper);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(182,147,82,.13);color:var(--gold2);font-size:.78rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.card,.exercise,.library{background:linear-gradient(180deg, rgba(243,236,220,.05), rgba(243,236,220,.02));border:1px solid rgba(214,190,136,.10);border-radius:18px;padding:16px 14px}
+.line-en{font-size:1.15rem;color:var(--paper);line-height:1.35;margin:0 0 10px}.line-es{font-size:1rem;color:#d8ccb2;margin:0 0 8px}
+.phon{font-family:"Trebuchet MS",Arial,sans-serif;font-size:.98rem;color:var(--gold2);line-height:1.4}
+.micro,.small,.result,.feedback,.footer,.status{font-size:.92rem;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{border:1px solid rgba(214,190,136,.18);background:linear-gradient(180deg,#2a3441,#202832);color:var(--paper);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+button:hover{filter:brightness(1.08)} .ghost{background:transparent}.tiny{font-size:.9rem;padding:8px 12px}.speak{background:linear-gradient(180deg,#6a4d1f,#4d3818)}
+.pill{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:999px;background:rgba(88,119,168,.12);color:#afc4e8;font-size:.82rem}
+.options{display:grid;gap:10px;margin-top:12px}.opt{padding:12px 12px;border-radius:14px;border:1px solid var(--line);background:#141922;cursor:pointer;text-align:left}
+.opt.correct{background:rgba(46,139,87,.16);border-color:rgba(46,139,87,.55)} .opt.wrong{background:rgba(180,74,74,.16);border-color:rgba(180,74,74,.55)}
+input[type=text],textarea{width:100%;background:#0f141b;color:var(--paper);border:1px solid #313948;border-radius:12px;padding:12px 12px;font-size:1rem}
+textarea{min-height:110px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.soft{background:rgba(214,190,136,.05);border:1px dashed rgba(214,190,136,.18);border-radius:16px;padding:14px}
+.library{position:relative}.library:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#5e3e12,#b69352);border-radius:18px 0 0 18px}
+.scorebar{height:14px;background:#11151c;border-radius:999px;overflow:hidden;border:1px solid rgba(214,190,136,.12)} .fill{height:100%;width:0;background:linear-gradient(90deg,#8a6a34,#d2b77d)}
+.levels{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.status{margin-top:10px;padding:10px 12px;border:1px solid rgba(214,190,136,.12);border-radius:12px;background:rgba(243,236,220,.03)}
+@media (max-width:850px){.two,.three,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+  <div class="eyebrow">Scene 4 · GitHub Pages · Olivia in the fitting room</div>
+  <h1>🛍️ Block 2 · Going Shopping PRO</h1>
+  <p class="sub">Escena 4: Olivia entra en el territorio de tallas, probador y ajuste. Pero el fitting room no es solo un lugar para probar ropa: también es un espacio para observar, escuchar y captar detalles que otros no verían.</p>
+  <div class="note"><strong>Inmersión de personaje:</strong> Aquí Olivia usa frases de shopping muy reales —size, fitting room, too small, too big, just right— mientras convierte el espejo en una herramienta de lectura. Habla con menos prisa y más precisión.</div>
+  <div class="stats">
+    <div class="stat"><div class="k">Points</div><div class="v" id="points">0</div></div>
+    <div class="stat"><div class="k">Correct</div><div class="v" id="correct">0</div></div>
+    <div class="stat"><div class="k">Streak</div><div class="v" id="streak">0</div></div>
+    <div class="stat"><div class="k">Level</div><div class="v" id="levelName">Starter</div></div>
+  </div>
+</section>
+
+<section class="section" style="margin-top:18px">
+  <h2>🔊 Voz Olivia <span class="tag">más contenida</span></h2>
+  <div class="status" id="voiceStatus">La voz sigue con pausas internas y frases partidas. En esta escena el tono es más bajo, más íntimo y más observador.</div>
+</section>
+
+<div class="grid">
+  <section class="section">
+    <h2>1) Listen and repeat <span class="tag">tallas y probador</span></h2>
+    <div class="cards" id="phraseCards"></div>
+  </section>
+
+  <section class="section">
+    <h2>2) Shadowing Olivia <span class="tag">ajuste + lectura</span></h2>
+    <div class="two">
+      <div class="exercise">
+        <div class="line-en">“It's too small... around the waist.”</div>
+        <div class="line-es">“Es demasiado pequeña... en la cintura.”</div>
+        <div class="phon">its tu smol... a-raund de ueist</div>
+        <div class="actions"><button class="speak speak-btn" data-text="It's too small... around the waist." data-style="analytical">🔊 SPEAK</button></div>
+        <div class="micro">Frase útil y muy natural: específica, no genérica.</div>
+      </div>
+      <div class="exercise">
+        <div class="line-en">“It fits... but it doesn't feel right.”</div>
+        <div class="line-es">“Me queda... pero no se siente bien.”</div>
+        <div class="phon">it fits... bat it DÁZ-nt fiil rait</div>
+        <div class="actions"><button class="speak speak-btn" data-text="It fits... but it doesn't feel right." data-style="measured">🔊 SPEAK</button></div>
+        <div class="micro">Muy Olivia: distingue entre encajar físicamente y encajar de verdad.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3) Choose the meaning <span class="tag">vocabulario de ajuste</span></h2>
+    <div class="three" id="meaningWrap"></div>
+  </section>
+
+  <section class="section">
+    <h2>4) Complete the sentence <span class="tag">una palabra / dos palabras</span></h2>
+    <div class="cards" id="completeWrap"></div>
+  </section>
+
+  <section class="section">
+    <h2>5) Build the sentence <span class="tag">orden y precisión</span></h2>
+    <div class="cards" id="buildWrap"></div>
+  </section>
+
+  <section class="section">
+    <h2>6) Transform the phrase <span class="tag">de español a inglés Olivia</span></h2>
+    <div class="cards" id="transformWrap"></div>
+  </section>
+
+  <section class="section">
+    <h2>7) Context detective <span class="tag">el probador como pista</span></h2>
+    <div class="two">
+      <div class="exercise">
+        <div class="line-en"><strong>Why does the fitting room matter in the case?</strong></div>
+        <div class="line-es">¿Por qué importa el probador en el caso?</div>
+        <div class="options">
+          <button class="opt context-btn" data-correct="false">Because Olivia wants to buy the dress.</button>
+          <button class="opt context-btn" data-correct="true">Because people speak more freely there, and the mirror area becomes a place of exposure and comparison.</button>
+          <button class="opt context-btn" data-correct="false">Because the shop is warmer there.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <div class="exercise">
+        <div class="line-en"><strong>What does Olivia realise?</strong></div>
+        <div class="line-es">¿Qué se da cuenta Olivia?</div>
+        <div class="options">
+          <button class="opt context-btn" data-correct="false">The victim had the same size in every shop.</button>
+          <button class="opt context-btn" data-correct="true">The victim kept buying things that did not really fit her body or identity.</button>
+          <button class="opt context-btn" data-correct="false">The fitting room was closed all day.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>8) Mini dialogue <span class="tag">escena 4 completa</span></h2>
+    <div class="library">
+      <div class="cards" id="dialogueWrap"></div>
+      <div style="height:1px;background:linear-gradient(90deg,transparent, rgba(214,190,136,.18), transparent);margin:20px 0"></div>
+      <button class="speak" id="fullDialogueBtn">✅ SPEAK FULL DIALOGUE (+20)</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>9) Quick test <span class="tag">control rápido</span></h2>
+    <div class="two" id="quickWrap"></div>
+  </section>
+
+  <section class="section">
+    <h2>10) Act like Olivia <span class="tag">producción libre</span></h2>
+    <div class="cards">
+      <div class="exercise">
+        <div class="line-en"><strong>Task 1</strong> · Ask for the fitting room</div>
+        <div class="line-es">Pregunta por el probador de forma natural.</div>
+        <textarea placeholder="Ejemplo: Do you have a fitting room? / Where's the fitting room?"></textarea>
+        <div class="actions"><button class="speak textarea-speak-btn">🔊 SPEAK MY SENTENCE</button></div>
+      </div>
+      <div class="exercise">
+        <div class="line-en"><strong>Task 2</strong> · Evaluate the fit</div>
+        <div class="line-es">Di que algo queda mal o bien.</div>
+        <div class="soft">Modelo: <em>It's too big... around the shoulders.</em></div>
+        <textarea placeholder="Escribe tu versión Olivia"></textarea>
+        <div class="actions"><button class="speak textarea-speak-btn">🔊 SPEAK MY SENTENCE</button></div>
+      </div>
+      <div class="exercise">
+        <div class="line-en"><strong>Task 3</strong> · Read beyond the fit</div>
+        <div class="line-es">Haz una frase que vaya más allá de la talla.</div>
+        <textarea placeholder="Ejemplo: It fits... but it doesn't feel right."></textarea>
+        <div class="actions"><button class="speak textarea-speak-btn">🔊 SPEAK MY SENTENCE</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>11) Vocabulary map <span class="tag">scene 4</span></h2>
+    <div class="three">
+      <div class="card"><div class="line-en">fitting room</div><div class="line-es">probador</div><div class="phon">FI-ting rum</div></div>
+      <div class="card"><div class="line-en">size</div><div class="line-es">talla</div><div class="phon">saiz</div></div>
+      <div class="card"><div class="line-en">too small</div><div class="line-es">demasiado pequeño</div><div class="phon">tu smol</div></div>
+      <div class="card"><div class="line-en">too big</div><div class="line-es">demasiado grande</div><div class="phon">tu big</div></div>
+      <div class="card"><div class="line-en">just right</div><div class="line-es">perfecto / justo</div><div class="phon">yast rait</div></div>
+      <div class="card"><div class="line-en">fit</div><div class="line-es">quedar / encajar</div><div class="phon">fit</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>12) Useful model sentences <span class="tag">repite a diario</span></h2>
+    <div class="cards">
+      <div class="card"><div class="line-en">Do you have a fitting room?</div><div class="line-es">¿Tenéis probador?</div><div class="phon">du yu jav a FI-ting rum</div><div class="actions"><button class="speak speak-btn" data-text="Do you have a fitting room?" data-style="neutral">🔊 SPEAK</button></div></div>
+      <div class="card"><div class="line-en">It's too small... around the waist.</div><div class="line-es">Es demasiado pequeña... en la cintura.</div><div class="phon">its tu smol... a-raund de ueist</div><div class="actions"><button class="speak speak-btn" data-text="It's too small... around the waist." data-style="analytical">🔊 SPEAK</button></div></div>
+      <div class="card"><div class="line-en">It fits... but it doesn't feel right.</div><div class="line-es">Me queda... pero no se siente bien.</div><div class="phon">it fits... bat it DÁZ-nt fiil rait</div><div class="actions"><button class="speak speak-btn" data-text="It fits... but it doesn't feel right." data-style="measured">🔊 SPEAK</button></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>13) How to get a 10 <span class="tag">modo actriz</span></h2>
+    <div class="library">
+      <ul>
+        <li>Practica partes del cuerpo: waist, shoulders, chest.</li>
+        <li>No digas solo too big / too small; añade una zona concreta.</li>
+        <li>Usa el contraste entre <strong>fit</strong> y <strong>feel</strong>.</li>
+        <li>En Olivia, el espejo siempre es más que un espejo.</li>
+        <li>Haz las frases como si observaras también a quien te escucha.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🏅 Score system</h2>
+    <div class="scorebar"><div class="fill" id="fillBar"></div></div>
+    <div class="levels"><span>Starter</span><span>Shopper</span><span>Communicator</span><span>Strong B1</span><span>Level 10</span></div>
+    <div class="footer"><strong>Escena 4:</strong> aquí trabajas talla, ajuste y probador, pero con una capa más profunda: no todo lo que “fits” realmente “feels right”.</div>
+  </section>
+</div>
+</div>
+
+<script>
+const state={points:0,correct:0,streak:0};
+const phrases=[
+{en:"Do you have a fitting room?",es:"¿Tenéis probador?",phon:"du yu jav a FI-ting rum",note:"Frase imprescindible y totalmente real.",voice:"neutral"},
+{en:"It's too small... around the waist.",es:"Es demasiado pequeña... en la cintura.",phon:"its tu smol... a-raund de ueist",note:"Más natural que decir solo too small.",voice:"analytical"},
+{en:"It's too big... around the shoulders.",es:"Es demasiado grande... en los hombros.",phon:"its tu big... a-raund de shól-ders",note:"Muy útil para ropa y muy precisa.",voice:"firm"},
+{en:"It fits... but it doesn't feel right.",es:"Me queda... pero no se siente bien.",phon:"it fits... bat it DÁZ-nt fiil rait",note:"Frase muy potente para Olivia.",voice:"measured"},
+{en:"It's just right... in size.",es:"Está perfecta... de talla.",phon:"its yast rait... in saiz",note:"Sencilla, útil y elegante.",voice:"measured"},
+{en:"She kept choosing things... that didn't really fit.",es:"Seguía eligiendo cosas... que en realidad no encajaban.",phon:"shi kept CHÚ-sing zings... dat DÍ-dent rí-li fit",note:"El caso se vuelve más simbólico aquí.",voice:"analytical"}
+];
+const meaning=[
+{word:"fitting room",phon:"FI-ting rum",correct:"probador",options:["probador","caja","mostrador"]},
+{word:"waist",phon:"ueist",correct:"cintura",options:["cintura","cuello","manga"]},
+{word:"shoulders",phon:"shól-ders",correct:"hombros",options:["hombros","botones","piernas"]},
+{word:"fit",phon:"fit",correct:"quedar / encajar",options:["quedar / encajar","comprar","descontar"]},
+{word:"just right",phon:"yast rait",correct:"perfecto / justo",options:["demasiado grande","perfecto / justo","de segunda mano"]},
+{word:"size",phon:"saiz",correct:"talla",options:["estilo","talla","color"]}
+];
+const complete=[
+{prompt:"Do you have a ______ room?",es:"¿Tenéis probador?",phon:"du yu jav a FI-ting rum",accepted:["fitting"],mode:"write one word",voice:"neutral",speak:"Do you have a fitting room?"},
+{prompt:"It's too ______... around the waist.",es:"Es demasiado pequeña... en la cintura.",phon:"its tu smol... a-raund de ueist",accepted:["small"],mode:"write one word",voice:"analytical",speak:"It's too small... around the waist."},
+{prompt:"It's too ______... around the shoulders.",es:"Es demasiado grande... en los hombros.",phon:"its tu big... a-raund de shól-ders",accepted:["big"],mode:"write one word",voice:"firm",speak:"It's too big... around the shoulders."},
+{prompt:"It ______... but it doesn't feel right.",es:"Me queda... pero no se siente bien.",phon:"it fits... bat it DÁZ-nt fiil rait",accepted:["fits"],mode:"write one word",voice:"measured",speak:"It fits... but it doesn't feel right."},
+{prompt:"just ______",es:"perfecto / justo",phon:"yast rait",accepted:["right"],mode:"write one word",voice:"measured",speak:"just right"},
+{prompt:"in ______",es:"de talla",phon:"in saiz",accepted:["size"],mode:"write one word",voice:"neutral",speak:"in size"}
+];
+const build=[
+{scramble:"room / fitting / a / do / have / you",solution:"Do you have a fitting room?",es:"¿Tenéis probador?",phon:"du yu jav a FI-ting rum",voice:"neutral"},
+{scramble:"too / around / it's / waist / the / small",solution:"It's too small around the waist.",es:"Es demasiado pequeña en la cintura.",phon:"its tu smol a-raund de ueist",voice:"analytical"},
+{scramble:"it / right / doesn't / fit / but / feels",solution:"It fits but it doesn't feel right.",es:"Me queda pero no se siente bien.",phon:"it fits bat it DÁZ-nt fiil rait",voice:"measured"},
+{scramble:"right / just / it's / size / in",solution:"It's just right in size.",es:"Está perfecta de talla.",phon:"its yast rait in saiz",voice:"measured"}
+];
+const transform=[
+{es:"¿Tenéis probador?",target:"Do you have a fitting room?",hint:"Empieza por Do you have..."},
+{es:"Es demasiado pequeña en la cintura.",target:"It's too small around the waist.",hint:"Usa too + adjective"},
+{es:"Me queda pero no se siente bien.",target:"It fits but it doesn't feel right.",hint:"Usa fit + feel"},
+{es:"Está perfecta de talla.",target:"It's just right in size.",hint:"Usa just right"}
+];
+const dialogue=[
+{speaker:"Olivia",tone:"RP · precisa",en:"Do you have a fitting room?",es:"¿Tenéis probador?",phon:"du yu jav a FI-ting rum",voice:"neutral"},
+{speaker:"Shop assistant",tone:"RP · amable",en:"Yes, just at the end of the corridor.",es:"Sí, justo al final del pasillo.",phon:"yes, yast at di end ov de KÓ-ri-dor",voice:"neutral"},
+{speaker:"Olivia",tone:"RP · observando",en:"Thank you... I'll be a moment.",es:"Gracias... tardaré un momento.",phon:"zank yu... ail bi a MÓ-ment",voice:"measured"},
+{speaker:"Olivia",tone:"RP · frente al espejo",en:"It's too small... around the waist.",es:"Es demasiado pequeña... en la cintura.",phon:"its tu smol... a-raund de ueist",voice:"analytical"},
+{speaker:"Olivia",tone:"RP · duda",en:"It fits... but it doesn't feel right.",es:"Me queda... pero no se siente bien.",phon:"it fits... bat it DÁZ-nt fiil rait",voice:"measured"},
+{speaker:"Voice outside",tone:"RP · otra clienta",en:"She bought three sizes of the same dress.",es:"Compró tres tallas del mismo vestido.",phon:"shi bot zri saizes ov de seim dres",voice:"neutral"},
+{speaker:"Olivia",tone:"RP · capta la pista",en:"Three sizes... of the same dress?",es:"¿Tres tallas... del mismo vestido?",phon:"zri saizes... ov de seim dres",voice:"analytical"},
+{speaker:"Olivia",tone:"RP · conclusión interna",en:"She wasn't dressing herself... she was chasing a version of herself.",es:"No se estaba vistiendo... estaba persiguiendo una versión de sí misma.",phon:"shi UOZ-nt dresing her-self... shi woz CHEI-sing a ver-shon ov her-self",voice:"analytical"}
+];
+const quick=[
+{q:"Which is the most natural way to talk about fit?",es:"¿Cuál es la forma más natural de hablar del ajuste?",options:["It's too small around the waist.","It's little small waist.","Small in waist too much."],correct:"It's too small around the waist."},
+{q:"Why is 'It fits but it doesn't feel right' important?",es:"¿Por qué es importante esa frase?",options:["Because it separates physical fit from emotional truth.","Because Olivia likes the colour.","Because the price is low."],correct:"Because it separates physical fit from emotional truth."}
+];
+
+let preferredVoice=null;
+function setVoiceStatus(msg){document.getElementById('voiceStatus').textContent=msg}
+function findBestVoice(){
+  if(!window.speechSynthesis) return null;
+  const voices=speechSynthesis.getVoices()||[];
+  return voices.find(v=>/en-GB/i.test(v.lang)&&/libby|sonia|kate|female|serena|susan/i.test(v.name))
+      || voices.find(v=>/en-GB/i.test(v.lang))
+      || voices.find(v=>/en-US|en_AU|en-CA|en/i.test(v.lang))
+      || null;
+}
+function initVoice(){
+  if(!window.speechSynthesis){
+    setVoiceStatus('Tu navegador no soporta voz. Prueba con Chrome o Edge.');
+    return;
+  }
+  preferredVoice=findBestVoice();
+  if(preferredVoice) setVoiceStatus('Voz lista: '+preferredVoice.name+' ('+preferredVoice.lang+'). Pulsa cualquier SPEAK.');
+  else setVoiceStatus('No se encontró una voz inglesa concreta. Se usará la voz por defecto disponible.');
+}
+function splitForSpeech(text){
+  const t=String(text).trim();
+  if(t.includes('...')){
+    const parts=t.split('...').map(s=>s.trim()).filter(Boolean);
+    return parts.length ? parts : [t];
+  }
+  if(t.includes(' but ')){
+    const parts=t.split(' but ');
+    if(parts.length===2) return [parts[0], 'but ' + parts[1]];
+  }
+  if(t.includes(' around ')){
+    const parts=t.split(' around ');
+    if(parts.length===2) return [parts[0], 'around ' + parts[1]];
+  }
+  return [t];
+}
+function styleUtterance(u,style){
+  u.lang='en-GB';
+  if(preferredVoice) u.voice=preferredVoice;
+  u.pitch=0.90; u.rate=0.82; u.volume=1;
+  if(style==='neutral'){u.rate=0.84;u.pitch=0.92}
+  if(style==='measured'){u.rate=0.79;u.pitch=0.88}
+  if(style==='analytical'){u.rate=0.77;u.pitch=0.86}
+  if(style==='firm'){u.rate=0.80;u.pitch=0.88}
+}
+function speakInParts(text,style='neutral'){
+  if(!window.speechSynthesis){
+    alert('Tu navegador no soporta voz. Prueba con Chrome o Edge.');
+    return;
+  }
+  preferredVoice=findBestVoice() || preferredVoice;
+  const parts=splitForSpeech(text);
+  speechSynthesis.cancel();
+  let delay=0;
+  parts.forEach((part,i)=>{
+    const wait=i===0?0:420;
+    delay+=wait;
+    setTimeout(()=>{
+      const u=new SpeechSynthesisUtterance(part);
+      styleUtterance(u,style);
+      speechSynthesis.speak(u);
+    },delay);
+    delay+=Math.max(900, part.length*70);
+  });
+}
+function updateScore(add=0,good=false){
+  state.points+=add;
+  if(good){state.correct+=1;state.streak+=1}else if(add<0){state.streak=0}
+  document.getElementById('points').textContent=state.points;
+  document.getElementById('correct').textContent=state.correct;
+  document.getElementById('streak').textContent=state.streak;
+  let level='Starter';
+  if(state.points>=110) level='Level 10';
+  else if(state.points>=75) level='Strong B1';
+  else if(state.points>=45) level='Communicator';
+  else if(state.points>=20) level='Shopper';
+  document.getElementById('levelName').textContent=level;
+  document.getElementById('fillBar').style.width=Math.min(100,(state.points/110)*100)+'%';
+}
+function normalize(s){return s.toLowerCase().trim().replace(/[.,!?]/g,'').replace(/\s+/g,' ')}
+function escapeHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function parseEscapedJSON(s){
+  const txt=s.replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+  return JSON.parse(txt);
+}
+function renderPhrases(){
+  const wrap=document.getElementById('phraseCards');
+  phrases.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML='<p class="line-en">'+p.en+'</p><p class="line-es">'+p.es+'</p><div class="phon">'+p.phon+'</div>'
+    +'<div class="actions"><button class="speak speak-btn" data-text="'+escapeHtml(p.en)+'" data-style="'+p.voice+'">🔊 SPEAK</button><button class="tiny ghost practice-btn">+2 practice</button></div>'
+    +'<div class="micro">'+p.note+'</div><div class="pill">Tono Olivia · '+p.voice+'</div>';
+    wrap.appendChild(card);
+  });
+}
+function renderMeaning(){
+  const wrap=document.getElementById('meaningWrap');
+  meaning.forEach((m,idx)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    let optionsHtml='';
+    m.options.forEach(o=>{optionsHtml+='<button class="opt meaning-btn" data-group="m'+idx+'" data-correct="'+escapeHtml(m.correct)+'" data-selected="'+escapeHtml(o)+'">'+o+'</button>'});
+    box.innerHTML='<div class="line-en"><strong>'+m.word+'</strong></div><div class="phon">'+m.phon+'</div><div class="options">'+optionsHtml+'</div><div class="feedback"></div>';
+    wrap.appendChild(box);
+  });
+}
+function renderComplete(){
+  const wrap=document.getElementById('completeWrap');
+  complete.forEach(c=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<div class="line-en">'+c.prompt+'</div><div class="line-es">'+c.es+'</div><div class="phon">'+c.phon+'</div>'
+    +'<div class="actions"><button class="speak speak-btn" data-text="'+escapeHtml(c.speak)+'" data-style="'+c.voice+'">🔊 SPEAK</button></div>'
+    +'<div class="small">'+c.mode+'</div><input type="text" placeholder="Write your answer">'
+    +'<div class="actions"><button class="check-complete-btn" data-accepted="'+escapeHtml(JSON.stringify(c.accepted))+'">Check</button></div><div class="result"></div>';
+    wrap.appendChild(box);
+  });
+}
+function renderBuild(){
+  const wrap=document.getElementById('buildWrap');
+  build.forEach(b=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<div class="line-en">'+b.scramble+'</div><div class="line-es">'+b.es+'</div><div class="phon">'+b.phon+'</div>'
+    +'<input type="text" placeholder="Write the full sentence">'
+    +'<div class="actions"><button class="speak speak-btn" data-text="'+escapeHtml(b.solution)+'" data-style="'+b.voice+'">🔊 SPEAK</button><button class="check-build-btn" data-solution="'+escapeHtml(b.solution)+'">Check</button></div><div class="result"></div>';
+    wrap.appendChild(box);
+  });
+}
+function renderTransform(){
+  const wrap=document.getElementById('transformWrap');
+  transform.forEach(t=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<div class="line-es"><strong>'+t.es+'</strong></div><div class="small">Pista: '+t.hint+'</div>'
+    +'<input type="text" placeholder="Write it in English">'
+    +'<div class="actions"><button class="check-transform-btn" data-target="'+escapeHtml(t.target)+'">Check</button><button class="speak speak-btn" data-text="'+escapeHtml(t.target)+'" data-style="measured">🔊 SPEAK</button></div><div class="result"></div>';
+    wrap.appendChild(box);
+  });
+}
+function renderDialogue(){
+  const wrap=document.getElementById('dialogueWrap');
+  dialogue.forEach(d=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML='<div class="small">'+d.speaker+' · '+d.tone+'</div><p class="line-en">'+d.en+'</p><p class="line-es">'+d.es+'</p><div class="phon">'+d.phon+'</div>'
+    +'<div class="actions"><button class="speak speak-btn" data-text="'+escapeHtml(d.en)+'" data-style="'+d.voice+'">🔊 SPEAK</button></div>';
+    wrap.appendChild(card);
+  });
+}
+function renderQuick(){
+  const wrap=document.getElementById('quickWrap');
+  quick.forEach((q,idx)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    let optionsHtml='';
+    q.options.forEach(o=>{optionsHtml+='<button class="opt quick-btn" data-group="q'+idx+'" data-correct="'+escapeHtml(q.correct)+'" data-selected="'+escapeHtml(o)+'">'+o+'</button>'});
+    box.innerHTML='<div class="line-en">'+q.q+'</div><div class="line-es">'+q.es+'</div><div class="options">'+optionsHtml+'</div><div class="feedback"></div>';
+    wrap.appendChild(box);
+  });
+}
+function playFullDialogue(){
+  let delay=0;
+  dialogue.forEach(d=>{
+    setTimeout(()=>speakInParts(d.en,d.voice),delay);
+    delay += Math.max(1800, d.en.length*120);
+  });
+  updateScore(20,true);
+}
+function bindEvents(){
+  document.getElementById('fullDialogueBtn').addEventListener('click',playFullDialogue);
+  document.addEventListener('click',function(e){
+    if(e.target.classList.contains('speak-btn')){
+      speakInParts(e.target.dataset.text, e.target.dataset.style||'neutral');
+    }
+    if(e.target.classList.contains('practice-btn')){
+      if(e.target.dataset.done) return;
+      e.target.dataset.done='1'; e.target.textContent='✓ practiced'; updateScore(2,true);
+    }
+    if(e.target.classList.contains('meaning-btn')){
+      const ex=e.target.closest('.exercise'); if(ex.dataset.done) return; ex.dataset.done='1';
+      const correct=e.target.dataset.correct;
+      ex.querySelectorAll('.meaning-btn').forEach(b=>{
+        if(b.dataset.correct===b.dataset.selected) b.classList.add('correct');
+        if(b===e.target && b.dataset.selected!==correct) b.classList.add('wrong');
+        b.disabled=true;
+      });
+      const f=ex.querySelector('.feedback');
+      if(e.target.dataset.selected===correct){f.textContent='✅ Correcto'; updateScore(5,true)}
+      else {f.textContent='❌ La correcta era: '+correct; updateScore(-1,false)}
+    }
+    if(e.target.classList.contains('check-complete-btn')){
+      const ex=e.target.closest('.exercise'); if(ex.dataset.done) return; ex.dataset.done='1';
+      const accepted=parseEscapedJSON(e.target.dataset.accepted);
+      const val=normalize(ex.querySelector('input').value);
+      const ok=accepted.map(normalize).includes(val);
+      const r=ex.querySelector('.result');
+      if(ok){r.textContent='✅ Correcto'; updateScore(6,true)}
+      else {r.textContent='❌ Revisa e inténtalo otra vez en la siguiente ronda'; updateScore(-1,false)}
+    }
+    if(e.target.classList.contains('check-build-btn')){
+      const ex=e.target.closest('.exercise'); if(ex.dataset.done) return; ex.dataset.done='1';
+      const solution=e.target.dataset.solution;
+      const ok=normalize(ex.querySelector('input').value)===normalize(solution);
+      const r=ex.querySelector('.result');
+      if(ok){r.textContent='✅ Correcto'; updateScore(7,true)}
+      else {r.textContent='❌ Respuesta esperada: '+solution; updateScore(-1,false)}
+    }
+    if(e.target.classList.contains('check-transform-btn')){
+      const ex=e.target.closest('.exercise'); if(ex.dataset.done) return; ex.dataset.done='1';
+      const target=e.target.dataset.target;
+      const ok=normalize(ex.querySelector('input').value)===normalize(target);
+      const r=ex.querySelector('.result');
+      if(ok){r.textContent='✅ Correcto'; updateScore(8,true)}
+      else {r.textContent='❌ Modelo: '+target; updateScore(-1,false)}
+    }
+    if(e.target.classList.contains('context-btn')){
+      const ex=e.target.closest('.exercise'); if(ex.dataset.done) return; ex.dataset.done='1';
+      const ok=e.target.dataset.correct==='true'; const f=ex.querySelector('.feedback');
+      ex.querySelectorAll('.context-btn').forEach(b=>b.disabled=true);
+      if(ok){e.target.classList.add('correct'); f.textContent='✅ Exacto. El probador expone tanto el cuerpo como la inseguridad.'; updateScore(6,true)}
+      else {e.target.classList.add('wrong'); f.textContent='❌ No. Piensa en el probador como espacio de comparación y vulnerabilidad.'; updateScore(-1,false)}
+      ex.querySelectorAll('.context-btn').forEach(b=>{if(b.dataset.correct==='true') b.classList.add('correct')});
+    }
+    if(e.target.classList.contains('quick-btn')){
+      const ex=e.target.closest('.exercise'); if(ex.dataset.done) return; ex.dataset.done='1';
+      const correct=e.target.dataset.correct;
+      ex.querySelectorAll('.quick-btn').forEach(b=>{
+        if(b.dataset.selected===correct) b.classList.add('correct');
+        if(b===e.target && b.dataset.selected!==correct) b.classList.add('wrong');
+        b.disabled=true;
+      });
+      const f=ex.querySelector('.feedback');
+      if(e.target.dataset.selected===correct){f.textContent='✅ Bien'; updateScore(7,true)}
+      else {f.textContent='❌ La correcta era: '+correct; updateScore(-1,false)}
+    }
+    if(e.target.classList.contains('textarea-speak-btn')){
+      const ta=e.target.closest('.exercise').querySelector('textarea');
+      if(!ta.value.trim()){ alert('Escribe primero tu frase.'); return; }
+      speakInParts(ta.value.trim(),'measured'); updateScore(3,true);
+    }
+  }, {passive:true});
+}
+renderPhrases();
+renderMeaning();
+renderComplete();
+renderBuild();
+renderTransform();
+renderDialogue();
+renderQuick();
+bindEvents();
+updateScore(0,false);
+initVoice();
+if(window.speechSynthesis){
+  setTimeout(initVoice,200);
+  setTimeout(initVoice,800);
+}
+</script>
+</body>
+</html>
